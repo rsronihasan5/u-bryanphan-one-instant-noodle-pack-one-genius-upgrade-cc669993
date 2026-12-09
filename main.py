@@ -23,6 +23,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Self-check: the kit gates on one line of 1-180 characters.
+    assert 1 <= len(ENTRY) <= 180, f"entry is {len(ENTRY)} chars, gate is 1-180"
+    assert "\n" not in ENTRY, "entry must be a single line"
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
